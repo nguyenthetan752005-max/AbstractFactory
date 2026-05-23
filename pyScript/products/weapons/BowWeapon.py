@@ -1,5 +1,5 @@
 import pygame
-from pyScript.products.weapons.BaseWeapon import BaseWeapon
+from pyScript.products.weapons.Weapon import Weapon
 from pyScript.strings import PATH_BOW_IMG, PATH_ARROW_IMG
 from pyScript.setting import PLAYER_ARROW_WIDTH, PLAYER_ARROW_HEIGHT
 
@@ -44,7 +44,7 @@ class PlayerArrow(pygame.sprite.Sprite):
         if self.distance_traveled >= self.max_range:
             self.kill()
 
-class BowWeapon(BaseWeapon):
+class BowWeapon(Weapon):
     def __init__(self, player, groups):
         # Vũ khí khởi đầu của Ranged là Cung
         super().__init__(player, groups, PATH_BOW_IMG)

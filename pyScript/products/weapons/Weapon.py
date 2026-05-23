@@ -1,7 +1,7 @@
 import pygame
 from pyScript.setting import WEAPON_OFFSET_X, WEAPON_OFFSET_Y, WEAPON_SIZE
 
-class BaseWeapon(pygame.sprite.Sprite):
+class Weapon(pygame.sprite.Sprite):
     def __init__(self, player, groups, image_path):
         super().__init__(groups)
         self.player = player

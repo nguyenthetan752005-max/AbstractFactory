@@ -2,7 +2,7 @@ import pygame
 from pyScript.setting import PLAYER_SIZE
 from pyScript.strings import PATH_CHARACTER_IMG
 
-class BaseClass(pygame.sprite.Sprite):
+class Player(pygame.sprite.Sprite):
     def __init__(self, pos, groups, map_width, map_height, speed, hp):
         super().__init__(groups)
         original_image = pygame.image.load(PATH_CHARACTER_IMG).convert_alpha()

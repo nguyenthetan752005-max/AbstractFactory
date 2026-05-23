@@ -1,5 +1,5 @@
 import pygame
-from pyScript.products.weapons.BaseWeapon import BaseWeapon
+from pyScript.products.weapons.Weapon import Weapon
 from pyScript.strings import PATH_SWORD_IMG, PATH_SWORD_EFFECT_IMG
 
 class SwordEffect(pygame.sprite.Sprite):
@@ -29,7 +29,7 @@ class SwordEffect(pygame.sprite.Sprite):
         if current_time - self.spawn_time >= self.duration:
             self.kill()
 
-class SwordWeapon(BaseWeapon):
+class SwordWeapon(Weapon):
     def __init__(self, player, groups):
         # Vũ khí khởi đầu của Melee là Kiếm
         super().__init__(player, groups, PATH_SWORD_IMG)
