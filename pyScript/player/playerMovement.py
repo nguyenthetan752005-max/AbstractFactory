@@ -1,20 +1,24 @@
 import pygame
 
 def handle_player_movement(player, dt, keys):
-    # 1. Xử lý Input
-    if keys[pygame.K_UP] or keys[pygame.K_w]:
-        player.direction.y = -1
-    elif keys[pygame.K_DOWN] or keys[pygame.K_s]:
-        player.direction.y = 1
+    # 1. Xử lý Input (bỏ qua nếu đang lướt)
+    if hasattr(player, 'is_dashing') and player.is_dashing:
+        pass
     else:
-        player.direction.y = 0
-        
-    if keys[pygame.K_RIGHT] or keys[pygame.K_d]:
-        player.direction.x = 1
-    elif keys[pygame.K_LEFT] or keys[pygame.K_a]:
-        player.direction.x = -1
-    else:
-        player.direction.x = 0
+        if keys[pygame.K_UP] or keys[pygame.K_w]:
+            player.direction.y = -1
+        elif keys[pygame.K_DOWN] or keys[pygame.K_s]:
+            player.direction.y = 1
+        else:
+            player.direction.y = 0
+            
+        if keys[pygame.K_RIGHT] or keys[pygame.K_d]:
+            player.direction.x = 1
+        elif keys[pygame.K_LEFT] or keys[pygame.K_a]:
+            player.direction.x = -1
+        else:
+            player.direction.x = 0
+
 
     # 2. Xử lý Di chuyển
     # Chuẩn hóa vector hướng (normalize) để di chuyển chéo không bị nhanh hơn

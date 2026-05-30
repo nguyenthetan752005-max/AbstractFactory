@@ -1,7 +1,7 @@
 import pygame
 
 class BaseMonster(pygame.sprite.Sprite):
-    def __init__(self, pos, player, groups, speed, hp, image_path):
+    def __init__(self, pos, player, groups, speed, hp, image_path, monster_height=83):
         if isinstance(groups, list):
             super().__init__(*groups)
         else:
@@ -14,11 +14,10 @@ class BaseMonster(pygame.sprite.Sprite):
             # Giữ tỷ lệ khung hình
             orig_w, orig_h = original_image.get_size()
             aspect_ratio = orig_w / orig_h
-            monster_height = 64
             monster_width = int(monster_height * aspect_ratio)
             self.original_image = pygame.transform.scale(original_image, (monster_width, monster_height))
         except FileNotFoundError:
-            self.original_image = pygame.Surface((64, 64))
+            self.original_image = pygame.Surface((monster_height, monster_height))
             self.original_image.fill((255, 0, 0))
             
         self.image = self.original_image

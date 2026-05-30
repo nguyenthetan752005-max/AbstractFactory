@@ -7,8 +7,9 @@ from pyScript.strings import (
     MENU_CHOOSE_CLASS,
     MENU_MAP_EA,
     MENU_MAP_UTEX,
-    MENU_CLASS_MELEE,
-    MENU_CLASS_RANGED,
+    MENU_CLASS_WARRIOR,
+    MENU_CLASS_ARCHER,
+    MENU_CLASS_MAGE,
     MENU_START_GAME
 )
 
@@ -20,14 +21,15 @@ class Menu:
         
         # Giá trị mặc định
         self.selected_map = "EA"
-        self.selected_class = "Melee"
+        self.selected_class = "Warrior"
         
         # Khai báo khu vực (Rect) của các nút bấm
         self.btn_map_ea = pygame.Rect(200, 200, 350, 60)
         self.btn_map_utex = pygame.Rect(200, 300, 350, 60)
         
-        self.btn_class_melee = pygame.Rect(700, 200, 350, 60)
-        self.btn_class_ranged = pygame.Rect(700, 300, 350, 60)
+        self.btn_class_warrior = pygame.Rect(700, 200, 350, 60)
+        self.btn_class_archer = pygame.Rect(700, 300, 350, 60)
+        self.btn_class_mage = pygame.Rect(700, 400, 350, 60)
         
         self.btn_start = pygame.Rect(450, 500, 350, 80)
         
@@ -61,8 +63,9 @@ class Menu:
             # Vẽ 4 nút lựa chọn
             self.draw_button(self.btn_map_ea, MENU_MAP_EA, self.selected_map == "EA")
             self.draw_button(self.btn_map_utex, MENU_MAP_UTEX, self.selected_map == "Utex")
-            self.draw_button(self.btn_class_melee, MENU_CLASS_MELEE, self.selected_class == "Melee")
-            self.draw_button(self.btn_class_ranged, MENU_CLASS_RANGED, self.selected_class == "Ranged")
+            self.draw_button(self.btn_class_warrior, MENU_CLASS_WARRIOR, self.selected_class == "Warrior")
+            self.draw_button(self.btn_class_archer, MENU_CLASS_ARCHER, self.selected_class == "Archer")
+            self.draw_button(self.btn_class_mage, MENU_CLASS_MAGE, self.selected_class == "Mage")
             
             # Vẽ nút Bắt đầu
             pygame.draw.rect(self.screen, (255, 100, 100), self.btn_start, border_radius=15)
@@ -80,10 +83,12 @@ class Menu:
                             self.selected_map = "EA"
                         elif self.btn_map_utex.collidepoint(event.pos):
                             self.selected_map = "Utex"
-                        elif self.btn_class_melee.collidepoint(event.pos):
-                            self.selected_class = "Melee"
-                        elif self.btn_class_ranged.collidepoint(event.pos):
-                            self.selected_class = "Ranged"
+                        elif self.btn_class_warrior.collidepoint(event.pos):
+                            self.selected_class = "Warrior"
+                        elif self.btn_class_archer.collidepoint(event.pos):
+                            self.selected_class = "Archer"
+                        elif self.btn_class_mage.collidepoint(event.pos):
+                            self.selected_class = "Mage"
                         elif self.btn_start.collidepoint(event.pos):
                             # Trả về kết quả khi bấm Start
                             return self.selected_map, self.selected_class

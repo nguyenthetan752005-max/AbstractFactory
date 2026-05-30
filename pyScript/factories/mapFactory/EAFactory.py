@@ -14,3 +14,11 @@ class EAFactory(IMapFactory):
             return EAMonster1(pos, player, groups)
         else:
             return EAMonster2(pos, player, groups)
+
+    def get_bgm_path(self) -> str:
+        from pyScript.strings import PATH_EA_THEME_BGM
+        return PATH_EA_THEME_BGM
+
+    def create_item(self, pos, groups):
+        from pyScript.products.items.HealingPotion import HealingPotion
+        return HealingPotion(pos, groups)

@@ -31,7 +31,7 @@ class SwordEffect(pygame.sprite.Sprite):
 
 class SwordWeapon(Weapon):
     def __init__(self, player, groups):
-        # Vũ khí khởi đầu của Melee là Kiếm
+        # Vũ khí khởi đầu của Warrior là Kiếm
         super().__init__(player, groups, PATH_SWORD_IMG)
         
         # Cấu hình sức mạnh của Kiếm
@@ -39,7 +39,7 @@ class SwordWeapon(Weapon):
         self.attack_range_y = 200 # Chiều rộng hitbox (quét lên/xuống)
         self.attack_cooldown = 800 # Chém mỗi 0.8 giây
         self.last_attack_time = 0
-        self.damage = 20
+        self.damage = 26
         
         # Hiệu ứng xoay kiếm
         self.is_attacking = False

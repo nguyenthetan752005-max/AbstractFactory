@@ -17,11 +17,13 @@ WEAPON_SIZE = 100  # Chiều cao của vũ khí (pixel)
 
 # Cấu hình Quái vật
 MONSTER_SPEED = 150
-MONSTER_SPAWN_RATE = 5000  # 5 giây (millisecond)
+MONSTER_SPAWN_RATE = 3500  # 5 giây (millisecond)
 
 # Cấu hình Kích thước Đạn
 PLAYER_ARROW_WIDTH = 50
 PLAYER_ARROW_HEIGHT = 30
+PLAYER_MAGE_BULLET_WIDTH = 45
+PLAYER_MAGE_BULLET_HEIGHT = 35
 MONSTER_PROJECTILE_SIZE = 30  # Kích thước đạn quái vật (pixel)
 
 # Màu nền mặc định

@@ -12,7 +12,7 @@ class GameOverPanel:
         # Thiết lập kích thước nút Play Again ở trung tâm dưới chữ Game Over
         self.btn_rect = pygame.Rect(SCREEN_WIDTH // 2 - 150, SCREEN_HEIGHT // 2 + 50, 300, 70)
         
-    def draw(self):
+    def draw(self, score=0):
         # 1. Tạo màn phủ mờ (semi-transparent overlay) để làm tối màn hình game phía sau
         overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
         overlay.fill((10, 10, 20, 200))  # Màu tối với độ trong suốt cao
@@ -20,13 +20,20 @@ class GameOverPanel:
         
         # 2. Vẽ chữ GAME OVER ở giữa màn hình
         title_surface = self.title_font.render(TEXT_GAME_OVER, True, (230, 50, 50))
-        title_rect = title_surface.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 80))
+        title_rect = title_surface.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 120))
         
         # Thêm bóng chữ (shadow) cho chữ GAME OVER trông xịn hơn
         shadow_surface = self.title_font.render(TEXT_GAME_OVER, True, (50, 10, 10))
-        shadow_rect = shadow_surface.get_rect(center=(SCREEN_WIDTH // 2 + 4, SCREEN_HEIGHT // 2 - 76))
+        shadow_rect = shadow_surface.get_rect(center=(SCREEN_WIDTH // 2 + 4, SCREEN_HEIGHT // 2 - 116))
         self.screen.blit(shadow_surface, shadow_rect)
         self.screen.blit(title_surface, title_rect)
+        
+        # Hiển thị điểm số (Score) ở dưới chữ GAME OVER
+        from pyScript.strings import TEXT_HUD_SCORE
+        score_text = f"{TEXT_HUD_SCORE}{score}"
+        score_surface = self.font.render(score_text, True, (255, 215, 0)) # Vàng Gold
+        score_rect = score_surface.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 40))
+        self.screen.blit(score_surface, score_rect)
         
         # 3. Vẽ nút Play Again
         mouse_pos = pygame.mouse.get_pos()

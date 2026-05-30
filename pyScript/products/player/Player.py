@@ -32,8 +32,24 @@ class Player(pygame.sprite.Sprite):
         # Giới hạn của bản đồ để nhân vật không đi ra ngoài ảnh
         self.map_width = map_width
         self.map_height = map_height
+        
+        # Điểm số
+        self.score = 0
+
+        # Bình thuốc và buff
+        self.kill_count = 0
+        self.is_speed_buffed = False
+        self.original_speed = speed
+        self.speed_buff_end_time = 0
+        self.is_dashing = False
+
 
     def update(self, dt):
+        # Kiểm tra hết buff tốc độ
+        if self.is_speed_buffed and pygame.time.get_ticks() >= self.speed_buff_end_time:
+            self.speed = self.original_speed
+            self.is_speed_buffed = False
+
         keys = pygame.key.get_pressed()
         from pyScript.player.playerMovement import handle_player_movement
         handle_player_movement(self, dt, keys)
@@ -41,3 +57,6 @@ class Player(pygame.sprite.Sprite):
         # Cập nhật trạng thái bất tử (iframe) nhấp nháy
         from pyScript.player.playerTakeDam import update_player_invincibility
         update_player_invincibility(self)
+
+    def equip_shield(self, shield):
+        self.shield = shield

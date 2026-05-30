@@ -14,3 +14,11 @@ class UtexFactory(IMapFactory):
             return UtexMonster1(pos, player, groups)
         else:
             return UtexMonster2(pos, player, groups, projectile_groups)
+
+    def get_bgm_path(self) -> str:
+        from pyScript.strings import PATH_UTEX_THEME_BGM
+        return PATH_UTEX_THEME_BGM
+
+    def create_item(self, pos, groups):
+        from pyScript.products.items.SpeedPotion import SpeedPotion
+        return SpeedPotion(pos, groups)

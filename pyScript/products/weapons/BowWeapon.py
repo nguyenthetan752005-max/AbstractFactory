@@ -46,14 +46,14 @@ class PlayerArrow(pygame.sprite.Sprite):
 
 class BowWeapon(Weapon):
     def __init__(self, player, groups):
-        # Vũ khí khởi đầu của Ranged là Cung
+        # Vũ khí khởi đầu của Archer là Cung
         super().__init__(player, groups, PATH_BOW_IMG)
         
         # Cấu hình auto-attack của cung
         self.attack_range = 400
         self.attack_cooldown = 1000  # Bắn mỗi 1 giây
         self.last_attack_time = 0
-        self.damage = 15
+        self.damage = 20
         self.projectile_speed = 600
         
         # Các group này sẽ được gán động từ main.py

@@ -5,6 +5,8 @@ def handle_player_take_damage(player, damage=1):
     Trừ GPA (máu) của người chơi khi va chạm với quái vật.
     Áp dụng cơ chế IFrame (bất tử tạm thời) để tránh mất hết máu ngay lập tức.
     """
+    if getattr(player, 'is_shielded', False):
+        return False
     current_time = pygame.time.get_ticks()
     if not player.is_invincible:
         player.hp -= damage
