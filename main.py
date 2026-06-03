@@ -37,9 +37,9 @@ class Game:
             self.class_factory = WarriorFactory()
         elif self.selected_class == "Archer":
             self.class_factory = ArcherFactory()
-        # elif self.selected_class == "Mage":
-        #     from pyScript.factories.classFactory.MageFactory import MageFactory
-        #     self.class_factory = MageFactory()
+        elif self.selected_class == "Mage":
+            from pyScript.factories.classFactory.MageFactory import MageFactory
+            self.class_factory = MageFactory()
             
         # 3. Khởi tạo Bản đồ (Dùng Map Factory)
         map_image_path = self.map_factory.get_map_image_path()
