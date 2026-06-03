@@ -28,12 +28,21 @@ class Greatsword(Weapon):
     def __init__(self, player, groups):
         super().__init__(player, groups, PATH_SWORD_IMG)
         
+        # Phóng to ảnh gấp 5 lần ảnh kiếm thường
+        w, h = self.image.get_size()
+        self.image = pygame.transform.scale(self.image, (w * 5, h * 5))
+        self.original_image = self.image.copy()
+        self.rect = self.image.get_rect()
+        
+        # Điều chỉnh lại hand_offset để kiếm không bị đè quá nhiều lên người nhân vật
+        self.hand_offset = pygame.math.Vector2(self.hand_offset.x * 2.5, self.hand_offset.y * 1.5)
+        
         # Cấu hình sức mạnh của Đại kiếm Greatsword (Chém chậm hơn nhưng gây sát thương lớn hơn)
-        self.attack_range_x = 240 # Hitbox lớn hơn
-        self.attack_range_y = 240
+        self.attack_range_x = 800 # Hitbox lớn hơn tương ứng kích thước kiếm
+        self.attack_range_y = 800
         self.attack_cooldown = 1200 # CD chậm hơn (1.2s)
         self.last_attack_time = 0
-        self.damage = 46
+        self.damage = 130 # Sát thương gấp 5 lần kiếm thường (26 * 5 = 130)
         
         self.is_attacking = False
         self.attack_duration = 150

@@ -5,7 +5,7 @@ from pyScript.strings import PATH_EA_MONSTER1_IMG, PATH_EA_MONSTER2_IMG
 class EAMonster1(BaseMonster):
     def __init__(self, pos, player, groups):
         # Tốc độ chậm (100), Máu trung bình (100)
-        super().__init__(pos, player, groups, speed=100.0, hp=100, image_path=PATH_EA_MONSTER1_IMG)
+        super().__init__(pos, player, groups, speed=100.0, hp=100, image_path=PATH_EA_MONSTER1_IMG, monster_height=200)
 
     def update(self, dt):
         # 1. Gọi di chuyển cơ bản của BaseMonster
@@ -17,7 +17,7 @@ class EAMonster1(BaseMonster):
 class EAMonster2(BaseMonster):
     def __init__(self, pos, player, groups):
         # Rất chậm (50), Máu siêu trâu (500)
-        super().__init__(pos, player, groups, speed=50.0, hp=500, image_path=PATH_EA_MONSTER2_IMG)
+        super().__init__(pos, player, groups, speed=50.0, hp=500, image_path=PATH_EA_MONSTER2_IMG, monster_height=200)
         
         # Scale to hơn bình thường để thể hiện độ trâu bò
         self.image = pygame.transform.scale(self.image, (int(self.rect.width * 1.5), int(self.rect.height * 1.5)))

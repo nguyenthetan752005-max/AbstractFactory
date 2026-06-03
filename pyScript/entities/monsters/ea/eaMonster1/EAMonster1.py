@@ -4,7 +4,7 @@ from pyScript.strings import PATH_EA_MONSTER1_IMG
 
 class EAMonster1(BaseMonster):
     def __init__(self, pos, player, groups):
-        super().__init__(pos, player, groups, speed=100.0, hp=100, image_path=PATH_EA_MONSTER1_IMG, monster_height=125)
+        super().__init__(pos, player, groups, speed=100.0, hp=100, image_path=PATH_EA_MONSTER1_IMG, monster_height=200)
 
     def update(self, dt):
         # Override update: dùng file di chuyển và tấn công tách biệt hoàn toàn

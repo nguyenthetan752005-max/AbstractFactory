@@ -4,7 +4,7 @@ from pyScript.strings import PATH_EA_MONSTER2_IMG
 
 class EAMonster2(BaseMonster):
     def __init__(self, pos, player, groups):
-        super().__init__(pos, player, groups, speed=50.0, hp=500, image_path=PATH_EA_MONSTER2_IMG, monster_height=125)
+        super().__init__(pos, player, groups, speed=50.0, hp=500, image_path=PATH_EA_MONSTER2_IMG, monster_height=200)
         self.image = pygame.transform.scale(self.image, (int(self.rect.width * 1.5), int(self.rect.height * 1.5)))
         self.original_image = self.image
         self.rect = self.image.get_rect(center=pos)
